@@ -1033,7 +1033,7 @@ function renderHeroes() {
     return `
       <div class="card rarity-${h.rarity} awaken-flash">
         <div class="card-head">
-          ${spriteHTML(img, initials)}
+          ${spriteHTML(img, initials, h.imgBase)}
           <div style="flex:1;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
               <strong style="font-size:14px;color:var(--gold);">${name}</strong>
