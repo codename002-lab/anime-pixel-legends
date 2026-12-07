@@ -1004,8 +1004,11 @@ function toggleGlobalAwaken() {
   renderHeroes();
 }
 
-function spriteHTML(imgSrc, fallbackText) {
-  return `<div class="sprite-box"><img src="${imgSrc}" alt="${fallbackText}" onerror="this.style.display='none';this.parentElement.textContent='${fallbackText}'"></div>`;
+function spriteHTML(imgSrc, fallbackText, fallbackImg = "") {
+  const errHandler = fallbackImg
+    ? `this.onerror=function(){this.style.display='none';this.parentElement.textContent='${fallbackText}'};this.src='${fallbackImg}';`
+    : `this.style.display='none';this.parentElement.textContent='${fallbackText}';`;
+  return `<div class="sprite-box"><img src="${imgSrc}" alt="${fallbackText}" onerror="${errHandler}"></div>`;
 }
 
 function renderHeroes() {
