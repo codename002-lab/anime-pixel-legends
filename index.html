@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121426" />
+  <title>Anime Pixel Legends Wiki & Lineup Hub (UPD 3.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #101223;
+      --bg-panel: #1a1d36;
+      --bg-card: #232747;
+      --bg-input: #14162b;
+      --border-pixel: #3b4275;
+      --gold: #f5c542;
+      --gold-dark: #b88914;
+      --emerald: #2ecc71;
+      --emerald-dark: #1e8449;
+      --crimson: #ff4757;
+      --crimson-dark: #b32432;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --pixel-font: 'Press Start 2P', monospace;
+      --body-font: 'Nunito', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1d2142 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      font-family: var(--body-font);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    /* Pixel Panel & Buttons */
+    .pixel-box {
+      background: var(--bg-panel);
+      border: 3px solid var(--border-pixel);
+      box-shadow: inset 0 0 0 2px #111326, 0 6px 0 #0a0b17;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .pixel-btn {
+      font-family: var(--pixel-font);
+      font-size: 10px;
+      padding: 10px 12px;
+      border: 2px solid #000;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #fff;
+      background: #374173;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.4), 0 3px 0 #090a14;
+      transition: transform 0.08s ease;
+      text-transform: uppercase;
+    }
+    .pixel-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #090a14; }
+    .pixel-btn.gold { background: var(--gold); color: #1a1300; box-shadow: inset 0 -3px 0 var(--gold-dark), 0 3px 0 #090a14; }
+    .pixel-btn.green { background: var(--emerald); color: #052613; box-shadow: inset 0 -3px 0 var(--emerald-dark), 0 3px 0 #090a14; }
+    .pixel-btn.red { background: var(--crimson); color: #fff; box-shadow: inset 0 -3px 0 var(--crimson-dark), 0 3px 0 #090a14; }
+    .pixel-btn.sm { font-size: 8px; padding: 6px 8px; }
+
+    /* Top Header & Particle Canvas */
+    header {
+      position: relative;
+      background: linear-gradient(180deg, #252a52 0%, #151830 100%);
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .header-content { position: relative; z-index: 2; }
+    .site-title {
+      font-family: var(--pixel-font);
+      font-size: 15px;
+      color: var(--gold);
+      text-shadow: 3px 3px 0 #000;
+      line-height: 1.5;
+    }
+    .live-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .pill {
+      background: rgba(15, 17, 34, 0.85);
+      border: 2px solid var(--border-pixel);
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot-live { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; animation: pulse 1.4s infinite; }
+
+    /* Countdown Banner */
+    .countdown-bar {
+      background: linear-gradient(90deg, #2b1845, #471d5e, #2b1845);
+      border: 2px solid #c084fc;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px auto 0;
+      max-width: 720px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .countdown-digits {
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      color: #fde047;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: #14162b;
+      border-bottom: 2px solid var(--border-pixel);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      white-space: nowrap;
+      padding: 9px 11px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 2px solid var(--border-pixel);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #161100;
+      border-color: #fff;
+      box-shadow: 0 3px 0 #7a5900;
+    }
+
+    /* Container & Sections */
+    main { max-width: 1040px; margin: 0 auto; padding: 14px 12px; }
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section.active { display: block; }
+    h2.sec-title {
+      font-family: var(--pixel-font);
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0 #000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Inputs & Filters */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    input, select, textarea {
+      background: var(--bg-input);
+      border: 2px solid var(--border-pixel);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-family: var(--body-font);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+    /* Rarity Frames & Animations */
+    .rarity-Divine { border-color: #fde047 !important; box-shadow: 0 0 12px rgba(253, 224, 71, 0.55); animation: rainbowGlow 3s infinite linear; }
+    .rarity-Secret { border-color: #ff4757 !important; box-shadow: 0 0 10px rgba(255, 71, 87, 0.45); }
+    .rarity-Mythic { border-color: #c084fc !important; box-shadow: 0 0 8px rgba(192, 132, 252, 0.35); }
+    .rarity-Legendary { border-color: #fbbf24 !important; }
+    .rarity-Epic { border-color: #38bdf8 !important; }
+
+    .sprite-box {
+      width: 56px;
+      height: 56px;
+      background: #121428;
+      border: 2px solid var(--border-pixel);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--pixel-font);
+      font-size: 11px;
+      color: var(--gold);
+      flex-shrink: 0;
+      overflow: hidden;
+      animation: pixelBob 1.6s steps(2, end) infinite;
+    }
+    .sprite-box img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+    .awaken-flash { animation: awakenPop 0.45s ease; }
+
+    /* Grid & Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-pixel);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .card-head { display: flex; gap: 10px; align-items: center; }
+    .badge {
+      font-family: var(--pixel-font);
+      font-size: 8px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      background: #111326;
+      border: 1px solid var(--border-pixel);
+      display: inline-block;
+    }
+    .tier-S { background: #ef4444; color: #fff; border-color: #fca5a5; }
+    .tier-A { background: #f59e0b; color: #1a1000; border-color: #fde68a; }
+    .tier-B { background: #3b82f6; color: #fff; }
+    .tag-manual { background: #7f1d1d; color: #fecaca; border-color: #f87171; }
+    .tag-auto { background: #14532d; color: #bbf7d0; border-color: #4ade80; }
+
+    /* Lineup Board */
+    .squad-board {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 680px) { .squad-board { grid-template-columns: repeat(4, 1fr); } }
+    .slot-card {
+      background: #14172e;
+      border: 2px dashed var(--gold);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .slot-label { font-family: var(--pixel-font); font-size: 8px; color: var(--cyan); }
+
+    /* Codes List */
+    .code-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #14162b;
+      border: 2px solid var(--border-pixel);
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    /* Floating Popup */
+    .float-toast {
+      position: fixed;
+      bottom: 85px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111326;
+      border: 3px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--pixel-font);
+      font-size: 9px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      z-index: 999;
+      box-shadow: 0 6px 0 #000;
+      animation: toastPop 0.25s ease;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 18, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-panel);
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    /* Keyframes */
+    @keyframes pixelBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    @keyframes rainbowGlow {
+      0% { border-color: #fde047; }
+      33% { border-color: #38bdf8; }
+      66% { border-color: #f472b6; }
+      100% { border-color: #fde047; }
+    }
+    @keyframes awakenPop {
+      0% { transform: scale(0.96); filter: brightness(2.2); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastPop { from { transform: translate(-50%, 12px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <canvas id="particleCanvas"></canvas>
+  <div class="header-content">
+    <div class="site-title">⚔️ ANIME PIXEL LEGENDS HUB</div>
+    <div class="live-strip">
+      <span class="pill"><span class="dot-live"></span> <span id="metaVersionBadge">UPD 3.2 META</span></span>
+      <span class="pill" id="robloxLiveStatus">🎮 Roblox: Loading live stats...</span>
+      <button class="pixel-btn sm" id="soundToggleBtn" onclick="toggleAudio()">🔇 SFX: OFF</button>
+      <button class="pixel-btn sm gold" id="authBtn" onclick="openAuthModal()">👤 Login</button>
+    </div>
+
+    <div class="countdown-bar">
+      <div style="text-align:left;">
+        <div style="font-family:var(--pixel-font);font-size:9px;color:#e9d5ff;" id="countdownLabel">⏳ NEXT UPDATE COUNTDOWN</div>
+        <div style="font-size:11px;color:#cbd5e1;" id="countdownSub">Save Gems for 5,000 Mythic Pity & Raid Keys!</div>
+      </div>
+      <div class="countdown-digits" id="countdownTimer">00d 00h 00m 00s</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" data-tab="meta">🔥 Meta & Codes</button>
+  <button class="tab-btn" data-tab="heroes">🦸 Heroes & Skills</button>
+  <button class="tab-btn" data-tab="lineup">⚔️ Lineup & PvP</button>
+  <button class="tab-btn" data-tab="bosses">👹 Bosses & Drops</button>
+  <button class="tab-btn" data-tab="mechanics">🐾 Pets & Mechanics</button>
+  <button class="tab-btn" data-tab="trading">💎 Trade Values</button>
+  <button class="tab-btn" data-tab="community">💬 Raids & Chat</button>
+  <button class="tab-btn" data-tab="admin" id="adminTabBtn" style="display:none;background:#7f1d1d;color:#fff;">⚙️ Admin</button>
+</nav>
+
+<main>
+  <!-- TAB 1: META, CODES & DAILY CHECKLIST -->
+  <section id="tab-meta" class="tab-section active">
+    <div class="pixel-box">
+      <h2 class="sec-title"><span>📢 CURRENT UPDATE HIGHLIGHTS</span> <span class="badge tier-S" id="patchDateBadge">DEC 2026</span></h2>
+      <ul id="patchHighlightsList" style="padding-left:18px;line-height:1.65;font-size:13px;"></ul>
+    </div>
+
+    <div class="grid-cards">
+      <div class="pixel-box">
+        <h2 class="sec-title">🎁 ACTIVE PROMO CODES</h2>
+        <div id="codesContainer"></div>
+      </div>
+
+      <div class="pixel-box">
+        <h2 class="sec-title"><span>✅ DAILY GRIND CHECKLIST</span> <button class="pixel-btn sm" onclick="resetDaily()">Reset</button></h2>
+        <div id="dailyChecklist" style="display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+      </div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">🏆 BEST META LINEUPS (UPD 3.2)</h2>
+      <div class="grid-cards">
+        <div class="card rarity-Divine">
+          <div style="display:flex;justify-content:space-between;"><strong style="color:var(--gold)">#1 Endgame / Whale Meta</strong><span class="badge tier-S">ALL MODES</span></div>
+          <p style="font-size:12px;color:var(--text-muted)">FRONT L: <b>Guardian Overseer</b> | FRONT R: <b>Crimson Lioness</b><br>BACK L: <b>Spirit Saint</b> | BACK R: <b>Soul King</b> | Pet: <b>Wish Dragon</b></p>
+          <button class="pixel-btn sm green" onclick="loadPresetTeam(['pure-white-devil','crimson-lioness','wind-spirit-mage','soul-king'],'wish-dragon')">Load Into Builder</button>
+        </div>
+        <div class="card rarity-Mythic">
+          <div style="display:flex;justify-content:space-between;"><strong style="color:var(--cyan)">#1 F2P / Mythic Core Meta</strong><span class="badge tier-A">BUDGET KING</span></div>
+          <p style="font-size:12px;color:var(--text-muted)">FRONT L: <b>Guardian Overseer</b> | FRONT R: <b>Devil Union</b><br>BACK L: <b>Spirit Saint</b> | BACK R: <b>Overlord of Death</b> | Pet: <b>Wheel Guardian</b></p>
+          <button class="pixel-btn sm green" onclick="loadPresetTeam(['pure-white-devil','anti-magic-swordsman','wind-spirit-mage','sorcerer-king'],'wheel-guardian')">Load Into Builder</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HEROES, SKILL PLAYBOOKS & BIS -->
+  <section id="tab-heroes" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">🦸 HERO INDEX, SKILL PLAYBOOKS & BiS GEAR</h2>
+      <div class="filter-row">
+        <input type="text" id="heroSearch" placeholder="Search hero or skill..." oninput="renderHeroes()" style="flex:1;min-width:160px;">
+        <select id="heroRarityFilter" onchange="renderHeroes()">
+          <option value="ALL">All Rarities</option>
+          <option value="Divine">Divine (9★)</option>
+          <option value="Secret">Secret (8★)</option>
+          <option value="Mythic">Mythic (7★)</option>
+          <option value="Legendary">Legendary (6★)</option>
+          <option value="Epic">Epic (5★)</option>
+        </select>
+        <select id="heroRoleFilter" onchange="renderHeroes()">
+          <option value="ALL">All Roles</option>
+          <option value="Tank">Tank</option>
+          <option value="Fighter">Fighter</option>
+          <option value="Ranged">Ranged</option>
+          <option value="Support">Support</option>
+          <option value="Healer">Healer</option>
+        </select>
+        <button class="pixel-btn gold" id="globalAwakenBtn" onclick="toggleGlobalAwaken()">✨ Form: AWAKENED</button>
+      </div>
+      <div class="grid-cards" id="heroesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 4-SLOT LINEUP BUILDER & MY ROSTER -->
+  <section id="tab-lineup" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">
+        <span>⚔️ 4-SLOT LINEUP BUILDER</span>
+        <button class="pixel-btn sm gold" id="modeToggleBtn" onclick="toggleLineupMode()">Mode: PvE / Raids</button>
+      </h2>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Tap any slot to assign a hero, Crest & Gear. <b>FRONT L</b> takes primary boss aggro first!</p>
+
+      <div class="squad-board" id="squadBoard"></div>
+
+      <div class="filter-row" style="align-items:center;">
+        <label style="font-size:12px;font-weight:800;">🐾 Active Pet:</label>
+        <select id="builderPetSelect" onchange="updateBuilderAnalysis()"></select>
+        <button class="pixel-btn sm green" onclick="shareBuildUrl()">🔗 Copy Share Link</button>
+        <button class="pixel-btn sm red" onclick="clearLineup()">Clear</button>
+      </div>
+
+      <div id="lineupDiagnostics" style="background:#14162b;border:2px solid var(--border-pixel);border-radius:6px;padding:12px;font-size:13px;"></div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title"><span>🎒 "BUILD FROM MY ROSTER" AUTO-SUGGESTER</span> <button class="pixel-btn sm green" onclick="autoBuildFromRoster()">⚡ Suggest Best Team</button></h2>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Tap the heroes you own below, then click <b>Suggest Best Team</b>:</p>
+      <div id="rosterChecklist" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BOSSES, RAIDS & REVERSE ITEM LOOKUP -->
+  <section id="tab-bosses" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">👹 BOSSES, RAIDS & REQUIRED ITEMS</h2>
+      <div class="filter-row">
+        <input type="text" id="bossSearch" placeholder="Search boss, mechanic, or drop item (e.g. Scythe)..." oninput="renderBosses()" style="flex:1;">
+      </div>
+      <div class="grid-cards" id="bossesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PETS, MANUAL VS AUTO SKILL & MECHANICS BIBLE -->
+  <section id="tab-mechanics" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">🐾 PET LOADOUT MATRIX (BOSSING VS. GRINDING)</h2>
+      <div class="grid-cards" id="petsGrid"></div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">🎮 MANUAL VS. AUTO SKILL TIMING GUIDE</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <span class="badge tag-auto">AUTO SKILL: ON</span>
+          <strong>When to Use Auto Skill</strong>
+          <ul style="padding-left:16px;font-size:12px;line-height:1.6;color:var(--text-muted);">
+            <li><b>AFK Wave & Ore Farming:</b> Eliminates input delay when Overlord of Death or Spirit Saint already one-shots waves.</li>
+            <li><b>Ramping / Short-CD Fighters:</b> Crimson Lioness (+4% ATK/hit) and Devil Union lose DPS if held manually.</li>
+            <li><b>Over-Geared Farm Runs:</b> Once Guardian Overseer takes zero threat damage, leave Auto on for fast key burns.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge tag-manual">MANUAL SKILL: OFF (HOLD)</span>
+          <strong>When to Switch to Manual</strong>
+          <ul style="padding-left:16px;font-size:12px;line-height:1.6;color:var(--text-muted);">
+            <li><b>Pre-Boss Wave Transition:</b> Turn Auto OFF at the end of the wave before a boss so ultimates don't waste on a 1-HP mob.</li>
+            <li><b>Interrupting Boss Charges:</b> Hold Stuns (Grasp Heart / Number One Hero) or Time Stop (Soul King) for boss windups.</li>
+            <li><b>Reactive Cleanses & Shields:</b> Cast Goddess of the Sacred Flood's cleanse <i>after</i> Poison/Bleed hits—Auto wastes it at 100% HP.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">📖 GAME MECHANICS, REFORGING & PITY MATH</h2>
+      <div style="font-size:13px;line-height:1.7;display:flex;flex-direction:column;gap:8px;">
+        <div>⚡ <b>Elemental Advantage:</b> <code>Fire &gt; Nature &gt; Water &gt; Fire</code> | <code>Light ↔ Dark</code> (mutual bonus damage).</div>
+        <div>🛡️ <b>Shield & DMG Reduction Math:</b> Shields (Guardian Overseer 30% Max HP) absorb hits <i>after</i> DEF and DMG Reduction. Stack <b>HP%</b> reforges + <b>Will of Fire</b> Crest on shield tanks.</div>
+        <div>🔨 <b>Blacksmith Ore Discipline:</b> Never burn large Ore stacks reforging starter gear (Crossbow Armguard). Save Ore for <b>Devilbreaker</b> or <b>Beasts End Scythe</b>. Target <code>ATK% / Crit DMG / Speed</code> on DPS.</div>
+        <div>🎟️ <b>Mythic Token Strategy:</b> 10 Mythic Tokens craft a guaranteed Mythic. Missing a Tank? Craft <b>Phantom Knight</b>. Missing Wave Clear? Craft <b>Wind Spirit Mage</b>.</div>
+      </div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">🎰 BANNER PITY & SUMMON SIMULATOR</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <span class="badge">Pity: <b id="simPityCount">0</b> / 5,000</span>
+        <span class="badge">Gems Spent: <b id="simGemsSpent">0</b></span>
+        <button class="pixel-btn sm gold" onclick="simulatePull(1)">1x Pull</button>
+        <button class="pixel-btn sm green" onclick="simulatePull(10)">10x Pull</button>
+        <button class="pixel-btn sm" onclick="resetSim()">Reset</button>
+      </div>
+      <div id="simResults" style="display:flex;flex-wrap:wrap;gap:6px;min-height:38px;font-size:11px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: TRADING VALUES & W/F/L CALCULATOR -->
+  <section id="tab-trading" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">⚖️ W / F / L TRADE CALCULATOR</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <strong style="color:var(--cyan)">YOUR OFFER</strong>
+          <select id="yourOfferSelect" onchange="addTradeItem('you', this.value); this.value='';"></select>
+          <div id="yourOfferList" style="display:flex;flex-wrap:wrap;gap:6px;min-height:42px;"></div>
+          <div>Total Value: <b id="yourTotalVal" style="color:var(--gold)">0</b></div>
+        </div>
+        <div class="card">
+          <strong style="color:var(--crimson)">THEIR OFFER</strong>
+          <select id="theirOfferSelect" onchange="addTradeItem('them', this.value); this.value='';"></select>
+          <div id="theirOfferList" style="display:flex;flex-wrap:wrap;gap:6px;min-height:42px;"></div>
+          <div>Total Value: <b id="theirTotalVal" style="color:var(--gold)">0</b></div>
+        </div>
+      </div>
+      <div id="tradeVerdictBox" style="margin-top:10px;padding:10px;background:#14162b;border:2px solid var(--border-pixel);border-radius:6px;text-align:center;font-family:var(--pixel-font);font-size:11px;">
+        ADD ITEMS TO EVALUATE TRADE
+      </div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">💎 LIVE TRADE VALUE LIST (UPD 3.2)</h2>
+      <div class="filter-row">
+        <input type="text" id="tradeSearch" placeholder="Search unit or pet value..." oninput="renderTradeList()" style="flex:1;">
+      </div>
+      <div class="grid-cards" id="tradeListGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: FIREBASE COMMUNITY (ANTI-SCAM RAID LOBBIES & CHAT) -->
+  <section id="tab-community" class="tab-section">
+    <div class="pixel-box">
+      <h2 class="sec-title">🛡️ NO-LINK RAID & BOSS PARTY FINDER</h2>
+      <p style="font-size:12px;color:#fca5a5;margin-bottom:10px;">⚠️ <b>Anti-Scam Protection Active:</b> External links & URLs are blocked. Share only your Roblox Username to team up safely!</p>
+
+      <div class="filter-row">
+        <select id="lobbyBossSelect">
+          <option value="ABYSS Raid">ABYSS Raid</option>
+          <option value="World Boss">World Boss</option>
+          <option value="Infinite Mode Push">Infinite Mode Push</option>
+          <option value="Story Boss Carry">Story Boss Carry</option>
+        </select>
+        <select id="lobbyRoleSelect">
+          <option value="Need Any DPS / Support">Need Any DPS / Support</option>
+          <option value="Need Debuff Cleanser">Need Debuff Cleanser</option>
+          <option value="Need Taunt Tank">Need Taunt Tank</option>
+          <option value="Carrying Beginners">Carrying Beginners</option>
+        </select>
+        <input type="text" id="lobbyRobloxUser" placeholder="Your Roblox Username" style="min-width:160px;">
+        <button class="pixel-btn green" onclick="postRaidLobby()">+ Post Lobby</button>
+      </div>
+      <div id="raidLobbiesList" class="grid-cards"></div>
+    </div>
+
+    <div class="pixel-box">
+      <h2 class="sec-title">💬 LIVE PLAYER CHAT (LINKS BLOCKED)</h2>
+      <div id="chatMessages" style="height:220px;overflow-y:auto;background:#111326;border:2px solid var(--border-pixel);border-radius:4px;padding:10px;margin-bottom:8px;font-size:13px;display:flex;flex-direction:column;gap:6px;"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="chatInput" placeholder="Talk raids, builds, or trades (no links)..." style="flex:1;" onkeydown="if(event.key==='Enter') sendChatMessage()">
+        <button class="pixel-btn gold" onclick="sendChatMessage()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 8: HIDDEN ADMIN PANEL (#admin) -->
+  <section id="tab-admin" class="tab-section">
+    <div class="pixel-box" style="border-color:var(--crimson);">
+      <h2 class="sec-title">⚙️ SITE ADMIN CONTROL PANEL (LIVE FIRESTORE)</h2>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Update countdowns, promo codes, and patch notes directly from your phone.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <label style="font-size:12px;">Next Update Target Date/Time:</label>
+        <input type="datetime-local" id="adminCountdownInput">
+        <label style="font-size:12px;">Add New Promo Code (Format: <code>CODE | Reward Text</code>):</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="adminNewCodeInput" placeholder="70KCCU | 150,000 Gems + 40,000 Ore" style="flex:1;">
+          <button class="pixel-btn green" onclick="adminAddCode()">Add Code</button>
+        </div>
+        <button class="pixel-btn gold" onclick="adminSaveSettings()">💾 Save Countdown & Sync Live</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- HERO DETAIL / SLOT PICKER MODAL -->
+<div class="modal-backdrop" id="mainModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="modalContent"></div>
+</div>
+
+<!-- FIREBASE SDK (Compat v10 for Single-File GitHub Pages) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* ==========================================================================
+   1. MASTER GAME DATA & FIREBASE CONFIG (EDITABLE ON PHONE)
+   ========================================================================== */
+const FIREBASE_CONFIG = {
+  // PASTE YOUR FIREBASE WEB APP CONFIG KEYS HERE:
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// Replace with your Firebase User UID after your first login to unlock #admin
+const ADMIN_UIDS = ["PASTE_YOUR_ADMIN_UID_HERE"];
+
+const SITE_DATA = {
+  version: "UPD 3.2",
+  lastUpdated: "December 2026",
+  nextUpdateISO: "2026-12-14T18:00:00Z",
+  highlights: [
+    "Surgeon Pirate (Room Surgeon) & Sky Dragon Slayer (Dragon Force Slayer) awakenings jumped to S-Tier healers.",
+    "Team-Up Bond synergies grant a +25% damage bonus when paired in your 4-man squad.",
+    "New milestone codes 60KCCU & 50KCCU active for free Gems, Ore, and Crest Tokens.",
+    "Soul King (Divine) & Crimson Lioness (Secret) remain top endgame carries & highest trade values."
+  ],
+  codes: [
+    { code: "60KCCU", reward: "100,000 Gems, 30,000 Ore, 150 Crest Tokens (Lv. 15+)", active: true },
+    { code: "50KCCU", reward: "200,000 Gems, 50,000 Ore & Crest Rolls", active: true },
+    { code: "40KCCU", reward: "100,000 Gems, 20,000 Ore, 400 Crest Tokens", active: true },
+    { code: "30KCCU", reward: "100,000 Gems, 300 Crest Rolls", active: true },
+    { code: "MAINT", reward: "100,000 Gems, 10,000 Ore, 200 Crest Rolls", active: true },
+    { code: "THANKYOUCCU!", reward: "150,000 Gems, 15,000 Ore, 400 Crest Rolls", active: true },
+    { code: "JUSTICEFORCRYUX!", reward: "100,000 Gems, 10,000 Ore, 300 Crest Rolls", active: true },
+    { code: "Sorryreset!", reward: "50,000 Gems, 10,000 Ore, 100 Crest Rolls", active: true }
+  ],
+  heroes: [
+    {
+      id: "soul-king", baseName: "Soul King", awakenedName: "Soul King (Ascended)",
+      rarity: "Divine", element: "Light", role: "Ranged", tierBase: "S", tierAwakened: "S",
+      tradeValue: 25000, demand: "Overpay", trend: "Rising 📈",
+      imgBase: "assets/heroes/soul-king.png", imgAwakened: "assets/heroes/soul-king.png",
+      bisCrest: "Drums of Liberation (+30% ATK, +25% Speed)", bisGear: "Beasts End Scythe", bisPet: "Wish Dragon",
+      reforge: "ATK% > Crit DMG > Speed", skillTiming: "Hybrid (Hold Time Stop for Bosses)",
+      skills: {
+        base: "Time Stop & Soul Wave — Freezes enemies and wipes screens.",
+        awakened: "Enhanced Time Stop — Extended freeze window + massive Light AoE."
+      },
+      whenToUse: "Use Auto on waves; switch to Manual right before bosses to freeze opening attacks.",
+      howToUse: "Place in BACK R behind Guardian Overseer. Pair with Speed buffs so Time Stop triggers first.",
+      bestAgainst: "All Raids, PvP Speed Teams, Dark Bosses, Infinite Waves",
+      weakAgainst: "Virtually none (highest base scaling in game)"
+    },
+    {
+      id: "crimson-lioness", baseName: "Crimson Lioness", awakenedName: "Crimson Lioness (Hellfire)",
+      rarity: "Secret", element: "Fire", role: "Fighter", tierBase: "S", tierAwakened: "S",
+      tradeValue: 12000, demand: "High", trend: "Stable ➖",
+      imgBase: "assets/heroes/crimson-lioness.png", imgAwakened: "assets/heroes/crimson-lioness.png",
+      bisCrest: "Phoenix of Rebirth (+20% ATK, +4% Lifesteal)", bisGear: "Beasts End Scythe", bisPet: "Ten-Tails",
+      reforge: "ATK% > Speed > Crit Rate", skillTiming: "Auto-Safe (Stacks +4% ATK/hit)",
+      skills: {
+        base: "Merciless Sun — Applies heavy Burn + stacks +4% ATK per hit (up to +40%).",
+        awakened: "Apex Merciless Sun — Faster Burn ticks + higher max ATK ramp."
+      },
+      whenToUse: "Leave Auto Skill ON so she builds her +40% ATK ramp as fast as possible.",
+      howToUse: "Place in FRONT R next to a Taunt Tank so she cleaves safely without taking main boss focus.",
+      bestAgainst: "Nature Stages, High-HP Raid Bosses, Multi-Mob Waves",
+      weakAgainst: "Heavy Water burst bosses if unshielded"
+    },
+    {
+      id: "sorcerer-king", baseName: "Sorcerer King", awakenedName: "Overlord of Death",
+      rarity: "Mythic", element: "Dark", role: "Ranged", tierBase: "A", tierAwakened: "S",
+      tradeValue: 1800, demand: "High", trend: "Stable ➖",
+      imgBase: "assets/heroes/sorcerer-king.png", imgAwakened: "assets/heroes/overlord-of-death.png",
+      bisCrest: "Drums of Liberation (+30% ATK, +25% Speed, +10% Dodge)", bisGear: "Beasts End Scythe / Devilbreaker", bisPet: "Wish Dragon / Wheel Guardian",
+      reforge: "ATK% > Speed > Crit DMG", skillTiming: "Hybrid (Hold Grasp Heart for Boss Spawn)",
+      skills: {
+        base: "Despair Aura — Applies wave-start Weaken debuff to enemies.",
+        awakened: "Grasp Heart — Frontline Stun + massive Dark AoE wave nuke (×1.2 stats)."
+      },
+      whenToUse: "Auto on wave farming; turn Auto OFF right before the boss wave so Grasp Heart stuns on spawn.",
+      howToUse: "Slot in BACK R behind Guardian Overseer (triggers Supreme Being & Overseer +25% DMG bond!).",
+      bestAgainst: "Dense Mob Waves, Light Stages, Stun-Vulnerable Bosses",
+      weakAgainst: "Stun-immune single-target walls (pair with a boss killer)"
+    },
+    {
+      id: "pure-white-devil", baseName: "Pure-White Devil", awakenedName: "Guardian Overseer",
+      rarity: "Mythic", element: "Dark", role: "Tank", tierBase: "S", tierAwakened: "S",
+      tradeValue: 2100, demand: "High", trend: "Stable ➖",
+      imgBase: "assets/heroes/pure-white-devil.png", imgAwakened: "assets/heroes/guardian-overseer.png",
+      bisCrest: "Will of Fire (+HP% for 30% Shield scaling)", bisGear: "Devilbreaker / Tank Plate", bisPet: "Eight-Tail Ox / Ten-Tails",
+      reforge: "HP% > DMG Reduction > DEF%", skillTiming: "Manual on Hard Raids (Time Ginnungagap)",
+      skills: {
+        base: "30% Max-HP Opening Shield + Team Damage Reduction.",
+        awakened: "Ginnungagap — Taunts enemies, locks aggro, and mitigates heavy bursts."
+      },
+      whenToUse: "Hold Ginnungagap right before boss AoE charges on ABYSS/World Bosses.",
+      howToUse: "ALWAYS place in FRONT L (highest aggro priority). Stack HP% so her 30% shield becomes massive.",
+      bestAgainst: "Single-Target Boss Nukes, Backline Divers, Melee Waves",
+      weakAgainst: "Heavy Bleed/Poison DoTs without a Cleanser"
+    },
+    {
+      id: "wind-spirit-mage", baseName: "Wind Spirit Mage", awakenedName: "Spirit Saint",
+      rarity: "Mythic", element: "Nature", role: "Ranged", tierBase: "S", tierAwakened: "S",
+      tradeValue: 2200, demand: "High", trend: "Rising 📈",
+      imgBase: "assets/heroes/wind-spirit-mage.png", imgAwakened: "assets/heroes/spirit-saint.png",
+      bisCrest: "Drums of Liberation (+25% Speed)", bisGear: "Beasts End Scythe", bisPet: "Wheel Guardian",
+      reforge: "Speed > ATK% > Crit DMG", skillTiming: "Auto-Safe (Constant Speed & Slow)",
+      skills: {
+        base: "Wind Cleave — Wide AoE Nature damage + enemy Slow.",
+        awakened: "Spirit Saint — Best Mythic wave clearer + team Speed buff."
+      },
+      whenToUse: "Keep Auto Skill ON in almost every mode to maintain team Speed uptime.",
+      howToUse: "Place in BACK L. Pair with Anti-Magic Swordsman for Promise of the Wizard King (+25% DMG).",
+      bestAgainst: "Infinite Waves, PvP Speed Races, Water Stages",
+      weakAgainst: "Fire Bosses (elemental disadvantage)"
+    },
+    {
+      id: "anti-magic-swordsman", baseName: "Anti-Magic Swordsman", awakenedName: "Devil Union",
+      rarity: "Mythic", element: "Dark", role: "Fighter", tierBase: "A", tierAwakened: "S",
+      tradeValue: 1650, demand: "Medium", trend: "Stable ➖",
+      imgBase: "assets/heroes/anti-magic-swordsman.png", imgAwakened: "assets/heroes/devil-union.png",
+      bisCrest: "Phoenix of Rebirth (+20% ATK, +4% Lifesteal)", bisGear: "Devilbreaker", bisPet: "Monkey King",
+      reforge: "ATK% > Crit Rate > HP%", skillTiming: "Auto-Safe",
+      skills: {
+        base: "Anti-Magic Slash — Frontline melee cleave.",
+        awakened: "Devil Union — Rapid Dark melee bursts + high bruiser survivability."
+      },
+      whenToUse: "Auto-Safe; shines in sustained frontline brawls.",
+      howToUse: "Place in FRONT R beside Guardian Overseer so he splits secondary melee aggro.",
+      bestAgainst: "Caster Waves, Light Enemies, Mid-HP Elites",
+      weakAgainst: "Heavy kiting/slow bosses without Speed support"
+    },
+    {
+      id: "water-goddess", baseName: "Water Goddess", awakenedName: "Goddess of the Sacred Flood",
+      rarity: "Mythic", element: "Water", role: "Support", tierBase: "A", tierAwakened: "S",
+      tradeValue: 1750, demand: "High", trend: "Rising 📈",
+      imgBase: "assets/heroes/water-goddess.png", imgAwakened: "assets/heroes/goddess-sacred-flood.png",
+      bisCrest: "Will of Fire / Speed Crest", bisGear: "Adolla Insect Core", bisPet: "Nine-Tail Chakra Fox",
+      reforge: "Speed > HP% > DEF%", skillTiming: "MANUAL REQUIRED (Save Cleanse!)",
+      skills: {
+        base: "Sacred Guard — Grants defensive shield to allies.",
+        awakened: "Sacred Flood — Team Guard shield + full status debuff cleanse."
+      },
+      whenToUse: "Turn Auto OFF in Poison/Bleed raids! Cast immediately after the boss applies debuffs.",
+      howToUse: "Place in BACK L with high Speed reforges so cleanse is always ready.",
+      bestAgainst: "Poison/Bleed Raids, Fire Bosses, ABYSS Stages",
+      weakAgainst: "Pure DPS race timers where healing isn't needed"
+    },
+    {
+      id: "surgeon-pirate", baseName: "Surgeon Pirate", awakenedName: "Room Surgeon",
+      rarity: "Epic", element: "Dark", role: "Healer", tierBase: "B", tierAwakened: "S",
+      tradeValue: 450, demand: "High", trend: "Rising 📈",
+      imgBase: "assets/heroes/surgeon-pirate.png", imgAwakened: "assets/heroes/room-surgeon.png",
+      bisCrest: "Will of Fire", bisGear: "Adolla Insect Core", bisPet: "Six-Tail Slug / Nine-Tail Fox",
+      reforge: "HP% > Speed", skillTiming: "Manual on Bosses / Auto on Waves",
+      skills: {
+        base: "Tactical Heal — Restores ally HP.",
+        awakened: "Room Surgeon (UPD 3.2 Buff) — Top F2P S-tier party sustain & utility."
+      },
+      whenToUse: "Best F2P healer for players who don't own Mythic/Secret supports yet.",
+      howToUse: "Slot in BACK L and awaken immediately to unlock his UPD 3.2 S-tier healing scaling.",
+      bestAgainst: "Budget Raid Clears, Story Progression Walls",
+      weakAgainst: "One-shot burst mechanics (needs a Taunt Tank in front)"
+    }
+  ],
+  bonds: [
+    { name: "Supreme Being and Overseer", units: ["sorcerer-king", "pure-white-devil"], bonus: "+25% DMG | Tank + Weaken/Nuke Synergy" },
+    { name: "Promise of the Wizard King", units: ["wind-spirit-mage", "anti-magic-swordsman"], bonus: "+25% DMG | Infinite Wave Speed Clear" }
+  ],
+  bosses: [
+    {
+      name: "ABYSS Raid Sovereign", element: "Dark / Corruption", threat: "Heavy Bleed & Backline AoE",
+      entryItem: "1x Raid Key (Lv. 65+ Recommended)", timing: "Manual Required",
+      counters: "Guardian Overseer (Taunt) + Goddess of the Sacred Flood (Cleanse) + Soul King / Overlord of Death",
+      reqItems: "Beasts End Scythe on Carry, Will of Fire Crest on Tank",
+      drops: "Mythic Ore, Map Fragments, Beasts End Scythe Blueprint, Raid Tokens"
+    },
+    {
+      name: "World Boss: Infernal Titan", element: "Fire", threat: "Enrage Timer & Frontline Burn",
+      entryItem: "World Boss Ticket (Spawns Hourly)", timing: "Hybrid (Manual Burst)",
+      counters: "Goddess of the Sacred Flood (Water Adv + Cleanse) + Crimson Lioness / Cosmic Fear Monster",
+      reqItems: "Devilbreaker or Beasts End Scythe, Drums of Liberation",
+      drops: "Crest Tokens, High-Tier Ore, Exclusive Boss Cosmetics (Tradeable)"
+    },
+    {
+      name: "Infinite Tower Gatekeeper (Wave 50+)", element: "Mixed", threat: "High-Speed Mobs + Healing Elites",
+      entryItem: "Free Entry (Infinite Mode)", timing: "Auto Waves -> Manual Boss",
+      counters: "Spirit Saint (Slow + Speed) + Overlord of Death (AoE Stun) + Final Moon Fang (Anti-Heal)",
+      reqItems: "Drums of Liberation (+25% Speed) to act before Wave 50+ mobs",
+      drops: "Gems, Awakening Stones, Leaderboard Titles"
+    }
+  ],
+  pets: [
+    { id: "wish-dragon", name: "Wish Dragon", tier: "S", mode: "Bossing & Endgame", value: 8500, desc: "Top global DPS & skill multiplier pet for ABYSS Raids and World Bosses." },
+    { id: "ten-tails", name: "Ten-Tails", tier: "S", mode: "All-Rounder / Raids", value: 7200, desc: "Massive raw ATK & boss damage scaling; best paired with Crimson Lioness or Soul King." },
+    { id: "wheel-guardian", name: "Wheel Guardian", tier: "S", mode: "AFK Wave Farming", value: 6000, desc: "Best pet for overnight wave farming and fast energy/skill cycling." },
+    { id: "nine-tail-fox", name: "Nine-Tail Chakra Fox", tier: "A", mode: "Speed & Cooldowns", value: 2400, desc: "Great for supports and stunners who rely on fast ultimate rotation." },
+    { id: "monkey-king", name: "Monkey King", tier: "A", mode: "Mid-Game DPS", value: 1900, desc: "Strong offensive workhorse before hatching Mythic/Secret pets." },
+    { id: "eight-tail-ox", name: "Eight-Tail Ox", tier: "B", mode: "Tank Survival", value: 1100, desc: "Extra HP/DEF padding when your frontline dies early in raids." }
+  ],
+  dailyTasks: [
+    "Claim Free Shop Gems & Daily Login Reward",
+    "Use all Daily Raid Keys (ABYSS / Story Raids)",
+    "Hit Hourly World Boss for Ore & Crest Tokens",
+    "Check Blacksmith Craft Queue & Lock Good Reforges",
+    "Contribute to Guild & Check Active Promo Codes"
+  ]
+};
+
+/* ==========================================================================
+   2. STATE & AUDIO / PARTICLE FX
+   ========================================================================== */
+let globalAwakened = true;
+let lineupMode = "PvE / Raids";
+let squad = [
+  { slot: "FRONT L", heroId: "pure-white-devil", crest: "Will of Fire", gear: "Devilbreaker" },
+  { slot: "FRONT R", heroId: "anti-magic-swordsman", crest: "Phoenix of Rebirth", gear: "Devilbreaker" },
+  { slot: "BACK L", heroId: "wind-spirit-mage", crest: "Drums of Liberation", gear: "Beasts End Scythe" },
+  { slot: "BACK R", heroId: "sorcerer-king", crest: "Drums of Liberation", gear: "Beasts End Scythe" }
+];
+let ownedRoster = JSON.parse(localStorage.getItem("apl_roster") || '["pure-white-devil","anti-magic-swordsman","sorcerer-king","surgeon-pirate"]');
+let tradeSide = { you: [], them: [] };
+let sfxEnabled = false;
+let currentUser = null;
+let db = null;
+
+function playBlip(freq = 520) {
+  if (!sfxEnabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.04;
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.06);
+  } catch (e) {}
+}
+
+function toggleAudio() {
+  sfxEnabled = !sfxEnabled;
+  document.getElementById("soundToggleBtn").textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+  if (sfxEnabled) playBlip(660);
+}
+
+function showToast(msg) {
+  const el = document.createElement("div");
+  el.className = "float-toast";
+  el.textContent = msg;
+  document.body.appendChild(el);
+  playBlip(740);
+  setTimeout(() => el.remove(), 2200);
+}
+
+// Floating Header Pixel Particles
+(function initParticles() {
+  const canvas = document.getElementById("particleCanvas");
+  const ctx = canvas.getContext("2d");
+  let w, h, dots = [];
+  function resize() { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; }
+  window.addEventListener("resize", resize); resize();
+  for (let i = 0; i < 26; i++) {
+    dots.push({ x: Math.random() * w, y: Math.random() * h, s: Math.random() * 3 + 2, vy: -(Math.random() * 0.5 + 0.2), c: i % 2 ? "#f5c542" : "#38bdf8" });
+  }
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach(d => {
+      d.y += d.vy;
+      if (d.y < 0) { d.y = h; d.x = Math.random() * w; }
+      ctx.fillStyle = d.c;
+      ctx.fillRect(Math.floor(d.x), Math.floor(d.y), Math.floor(d.s), Math.floor(d.s));
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ==========================================================================
+   3. TAB ROUTING & LIVE COUNTDOWN / ROBLOX API
+   ========================================================================== */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    playBlip(480);
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+function updateCountdown() {
+  const target = new Date(SITE_DATA.nextUpdateISO).getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById("countdownTimer");
+  if (diff <= 0) {
+    el.textContent = "🎉 UPDATE LIVE NOW!";
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  el.textContent = `${String(d).padStart(2,"0")}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+}
+setInterval(updateCountdown, 1000); updateCountdown();
+
+// Fetch Live Roblox Game Stats (Universe ID 10774764208)
+fetch("https://games.roblox.com/v1/games?universeIds=10774764208")
+  .then(r => r.json())
+  .then(data => {
+    if (data && data.data && data.data[0]) {
+      const g = data.data[0];
+      document.getElementById("robloxLiveStatus").textContent = `🎮 ${g.playing.toLocaleString()} Playing | Updated: ${new Date(g.updated).toLocaleDateString()}`;
+    }
+  })
+  .catch(() => {
+    document.getElementById("robloxLiveStatus").textContent = "🎮 Place ID: 127888232241302 (UPD 3.2)";
+  });
+
+/* ==========================================================================
+   4. RENDER META, CODES & DAILY CHECKLIST
+   ========================================================================== */
+function renderMetaAndCodes() {
+  document.getElementById("patchHighlightsList").innerHTML = SITE_DATA.highlights.map(h => `<li>${h}</li>`).join("");
+  document.getElementById("codesContainer").innerHTML = SITE_DATA.codes.map(c => `
+    <div class="code-item">
+      <div>
+        <strong style="color:var(--gold);font-family:var(--pixel-font);font-size:10px;">${c.code}</strong>
+        <div style="font-size:11px;color:var(--text-muted);">${c.reward}</div>
+      </div>
+      <button class="pixel-btn sm green" onclick="navigator.clipboard.writeText('${c.code}'); showToast('COPIED ${c.code}!')">Copy</button>
+    </div>
+  `).join("");
+
+  const savedChecks = JSON.parse(localStorage.getItem("apl_daily") || "{}");
+  document.getElementById("dailyChecklist").innerHTML = SITE_DATA.dailyTasks.map((t, i) => `
+    <label style="display:flex;align-items:center;gap:8px;background:#14162b;padding:8px;border-radius:4px;cursor:pointer;">
+      <input type="checkbox" ${savedChecks[i] ? "checked" : ""} onchange="toggleDaily(${i}, this.checked)">
+      <span style="${savedChecks[i] ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${t}</span>
+    </label>
+  `).join("");
+}
+function toggleDaily(idx, val) {
+  const saved = JSON.parse(localStorage.getItem("apl_daily") || "{}");
+  saved[idx] = val;
+  localStorage.setItem("apl_daily", JSON.stringify(saved));
+  renderMetaAndCodes();
+}
+function resetDaily() { localStorage.removeItem("apl_daily"); renderMetaAndCodes(); showToast("DAILY RESET!"); }
+
+/* ==========================================================================
+   5. RENDER HEROES & SKILL PLAYBOOKS
+   ========================================================================== */
+function toggleGlobalAwaken() {
+  globalAwakened = !globalAwakened;
+  document.getElementById("globalAwakenBtn").textContent = globalAwakened ? "✨ Form: AWAKENED" : "🌱 Form: BASE";
+  playBlip(620);
+  renderHeroes();
+}
+
+function spriteHTML(imgSrc, fallbackText) {
+  return `<div class="sprite-box"><img src="${imgSrc}" alt="${fallbackText}" onerror="this.style.display='none';this.parentElement.textContent='${fallbackText}'"></div>`;
+}
+
+function renderHeroes() {
+  const q = document.getElementById("heroSearch").value.toLowerCase();
+  const rar = document.getElementById("heroRarityFilter").value;
+  const role = document.getElementById("heroRoleFilter").value;
+
+  const list = SITE_DATA.heroes.filter(h => {
+    const matchQ = h.baseName.toLowerCase().includes(q) || h.awakenedName.toLowerCase().includes(q) || h.skills.awakened.toLowerCase().includes(q);
+    const matchR = rar === "ALL" || h.rarity === rar;
+    const matchRole = role === "ALL" || h.role === role;
+    return matchQ && matchR && matchRole;
+  });
+
+  document.getElementById("heroesGrid").innerHTML = list.map(h => {
+    const name = globalAwakened ? h.awakenedName : h.baseName;
+    const tier = globalAwakened ? h.tierAwakened : h.tierBase;
+    const img = globalAwakened ? h.imgAwakened : h.imgBase;
+    const skill = globalAwakened ? h.skills.awakened : h.skills.base;
+    const initials = name.split(" ").map(w => w[0]).join("").slice(0, 3);
+
+    return `
+      <div class="card rarity-${h.rarity} awaken-flash">
+        <div class="card-head">
+          ${spriteHTML(img, initials)}
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+              <strong style="font-size:14px;color:var(--gold);">${name}</strong>
+              <span class="badge tier-${tier}">TIER ${tier}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${h.rarity} • ${h.element} • ${h.role}</div>
+            <div style="margin-top:4px;"><span class="badge ${h.skillTiming.includes('Manual') ? 'tag-manual' : 'tag-auto'}">${h.skillTiming}</span></div>
+          </div>
+        </div>
+        <div style="font-size:12px;background:#14162b;padding:8px;border-radius:4px;">
+          <b>Skill:</b> ${skill}
+        </div>
+        <div style="font-size:11px;line-height:1.5;color:#cbd5e1;">
+          <div>🏅 <b>BiS Crest:</b> ${h.bisCrest}</div>
+          <div>⚔️ <b>BiS Gear:</b> ${h.bisGear} (<i>${h.reforge}</i>)</div>
+          <div>🐾 <b>Best Pet:</b> ${h.bisPet}</div>
+        </div>
+        <button class="pixel-btn sm gold" onclick="openHeroPlaybook('${h.id}')">📖 Full Skill Playbook & Matchups</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function openHeroPlaybook(id) {
+  const h = SITE_DATA.heroes.find(x => x.id === id);
+  if (!h) return;
+  playBlip(580);
+  document.getElementById("modalContent").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-family:var(--pixel-font);font-size:12px;color:var(--gold);">${h.awakenedName}</h3>
+      <button class="pixel-btn sm red" onclick="closeModal()">X</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Base Form: <b>${h.baseName}</b> | ${h.rarity} ${h.element} ${h.role} | Trade Value: <b style="color:var(--gold)">${h.tradeValue.toLocaleString()}</b></p>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.6;">
+      <div class="pixel-box" style="margin:0;"><b>⏰ When to Use:</b><br>${h.whenToUse}</div>
+      <div class="pixel-box" style="margin:0;"><b>🎯 How to Use & Positioning:</b><br>${h.howToUse}</div>
+      <div class="pixel-box" style="margin:0;border-color:var(--emerald);"><b>✅ Best Against:</b><br>${h.bestAgainst}</div>
+      <div class="pixel-box" style="margin:0;border-color:var(--crimson);"><b>⚠️ Weak Against:</b><br>${h.weakAgainst}</div>
+    </div>
+  `;
+  document.getElementById("mainModal").classList.add("open");
+}
+function closeModal() { document.getElementById("mainModal").classList.remove("open"); }
+
+/* ==========================================================================
+   6. 4-SLOT LINEUP BUILDER & MY ROSTER
+   ========================================================================== */
+function renderBuilder() {
+  const petSel = document.getElementById("builderPetSelect");
+  if (!petSel.options.length) {
+    petSel.innerHTML = SITE_DATA.pets.map(p => `<option value="${p.id}">${p.name} (${p.mode})</option>`).join("");
+  }
+
+  document.getElementById("squadBoard").innerHTML = squad.map((s, idx) => {
+    const h = SITE_DATA.heroes.find(x => x.id === s.heroId);
+    return `
+      <div class="slot-card" onclick="openSlotPicker(${idx})">
+        <div class="slot-label">${s.slot}</div>
+        ${h ? spriteHTML(h.imgAwakened, h.awakenedName.slice(0,3)) : '<div class="sprite-box">+</div>'}
+        <strong style="font-size:12px;color:var(--gold);">${h ? h.awakenedName : 'Empty Slot'}</strong>
+        <div style="font-size:10px;color:var(--text-muted);">${h ? `${h.role} • ${h.element}` : 'Tap to Pick'}</div>
+        ${h ? `<span class="badge">${s.crest}</span>` : ''}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("rosterChecklist").innerHTML = SITE_DATA.heroes.map(h => {
+    const owned = ownedRoster.includes(h.id);
+    return `<button class="pixel-btn sm ${owned ? 'green' : ''}" onclick="toggleOwnedHero('${h.id}')">${owned ? '✓ ' : ''}${h.awakenedName}</button>`;
+  }).join("");
+
+  updateBuilderAnalysis();
+}
+
+function openSlotPicker(slotIdx) {
+  playBlip(500);
+  document.getElementById("modalContent").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-family:var(--pixel-font);font-size:11px;color:var(--gold);">ASSIGN ${squad[slotIdx].slot}</h3>
+      <button class="pixel-btn sm red" onclick="closeModal()">X</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${SITE_DATA.heroes.map(h => `
+        <button class="pixel-btn" style="text-align:left;" onclick="assignSlot(${slotIdx}, '${h.id}')">
+          ${h.awakenedName} (${h.rarity} ${h.role} - Tier ${h.tierAwakened})
+        </button>
+      `).join("")}
+    </div>
+  `;
+  document.getElementById("mainModal").classList.add("open");
+}
+
+function assignSlot(slotIdx, heroId) {
+  const h = SITE_DATA.heroes.find(x => x.id === heroId);
+  squad[slotIdx].heroId = heroId;
+  squad[slotIdx].crest = h ? h.bisCrest.split(" (")[0] : "";
+  closeModal();
+  renderBuilder();
+  showToast(`SLOTTED ${h.awakenedName.toUpperCase()}!`);
+}
+
+function updateBuilderAnalysis() {
+  const activeHeroes = squad.map(s => SITE_DATA.heroes.find(h => h.id === s.heroId)).filter(Boolean);
+  const ids = activeHeroes.map(h => h.id);
+  const activeBonds = SITE_DATA.bonds.filter(b => b.units.every(u => ids.includes(u)));
+  const hasTank = activeHeroes.some(h => h.role === "Tank");
+  const frontL = SITE_DATA.heroes.find(h => h.id === squad[0].heroId);
+
+  let html = `<div><b>🔥 Active Team-Up Bonds:</b> ${activeBonds.length ? activeBonds.map(b => `<span class="badge tier-S">${b.name} (${b.bonus})</span>`).join(" ") : '<span style="color:var(--text-muted)">None active yet</span>'}</div>`;
+  if (!hasTank) html += `<div style="color:#fca5a5;margin-top:6px;">⚠️ <b>Warning:</b> No Tank detected! Backline carries may get wiped on hard bosses.</div>`;
+  if (frontL && frontL.role !== "Tank") html += `<div style="color:#fde047;margin-top:6px;">💡 <b>Position Tip:</b> Put your main Tank in <b>FRONT L</b> so they absorb opening boss aggro first.</div>`;
+  if (lineupMode === "PvP Arena") html += `<div style="color:var(--cyan);margin-top:6px;">⚡ <b>PvP Rule:</b> Equip <b>Drums of Liberation</b> (+25% Speed) on your Stunner/Buffer so you act first!</div>`;
+  document.getElementById("lineupDiagnostics").innerHTML = html;
+}
+
+function toggleLineupMode() {
+  lineupMode = lineupMode === "PvE / Raids" ? "PvP Arena" : "PvE / Raids";
+  document.getElementById("modeToggleBtn").textContent = "Mode: " + lineupMode;
+  updateBuilderAnalysis();
+}
+
+function toggleOwnedHero(id) {
+  if (ownedRoster.includes(id)) ownedRoster = ownedRoster.filter(x => x !== id);
+  else ownedRoster.push(id);
+  localStorage.setItem("apl_roster", JSON.stringify(ownedRoster));
+  renderBuilder();
+}
+
+function autoBuildFromRoster() {
+  const pool = SITE_DATA.heroes.filter(h => ownedRoster.includes(h.id));
+  if (!pool.length) return showToast("SELECT OWNED HEROES FIRST!");
+  const tank = pool.find(h => h.role === "Tank") || pool[0];
+  const rest = pool.filter(h => h.id !== tank.id);
+  squad[0].heroId = tank.id;
+  squad[1].heroId = rest[0] ? rest[0].id : null;
+  squad[2].heroId = rest[1] ? rest[1].id : null;
+  squad[3].heroId = rest[2] ? rest[2].id : null;
+  renderBuilder();
+  showToast("AUTO-BUILT BEST SQUAD!");
+}
+
+function loadPresetTeam(heroIds, petId) {
+  heroIds.forEach((id, i) => { if (squad[i]) squad[i].heroId = id; });
+  document.getElementById("builderPetSelect").value = petId;
+  document.querySelector('[data-tab="lineup"]').click();
+  renderBuilder();
+  showToast("META LINEUP LOADED!");
+}
+function clearLineup() { squad.forEach(s => s.heroId = null); renderBuilder(); }
+function shareBuildUrl() {
+  const url = `${location.origin}${location.pathname}?team=${squad.map(s => s.heroId || "none").join(",")}`;
+  navigator.clipboard.writeText(url);
+  showToast("BUILD LINK COPIED!");
+}
+
+/* ==========================================================================
+   7. BOSSES, PETS, SIMULATOR & TRADING
+   ========================================================================== */
+function renderBosses() {
+  const q = document.getElementById("bossSearch").value.toLowerCase();
+  const filtered = SITE_DATA.bosses.filter(b =>
+    b.name.toLowerCase().includes(q) || b.drops.toLowerCase().includes(q) || b.threat.toLowerCase().includes(q)
+  );
+  document.getElementById("bossesGrid").innerHTML = filtered.map(b => `
+    <div class="card rarity-Secret">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:var(--gold);font-size:14px;">${b.name}</strong>
+        <span class="badge ${b.timing.includes('Manual') ? 'tag-manual' : 'tag-auto'}">${b.timing}</span>
+      </div>
+      <div style="font-size:11px;color:#fca5a5;">⚠️ <b>Threat:</b> ${b.threat} (${b.element})</div>
+      <div style="font-size:12px;line-height:1.5;">
+        <div>🎟️ <b>Entry Needed:</b> ${b.entryItem}</div>
+        <div>🦸 <b>Counters:</b> ${b.counters}</div>
+        <div>⚔️ <b>Items Needed:</b> ${b.reqItems}</div>
+        <div style="color:var(--emerald);">🎁 <b>Drops:</b> ${b.drops}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderPets() {
+  document.getElementById("petsGrid").innerHTML = SITE_DATA.pets.map(p => `
+    <div class="card rarity-${p.tier === 'S' ? 'Divine' : p.tier === 'A' ? 'Mythic' : 'Epic'}">
+      <div style="display:flex;justify-content:space-between;">
+        <strong style="color:var(--gold);">${p.name}</strong>
+        <span class="badge tier-${p.tier}">TIER ${p.tier}</span>
+      </div>
+      <div style="font-size:11px;color:var(--cyan);">Best Mode: <b>${p.mode}</b></div>
+      <p style="font-size:12px;color:var(--text-muted);">${p.desc}</p>
+    </div>
+  `).join("");
+}
+
+let simPity = 0, simGems = 0;
+function simulatePull(count) {
+  playBlip(680);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    simPity++; simGems += 50;
+    const r = Math.random() * 100;
+    if (r < 0.05) out.push(`<span class="badge rarity-Divine">🌟 Soul King (Divine)</span>`);
+    else if (r < 0.25) out.push(`<span class="badge rarity-Secret">🔥 Secret Unit!</span>`);
+    else if (r < 2.2 || simPity >= 5000) { simPity = 0; out.push(`<span class="badge rarity-Mythic">💜 Mythic Hero!</span>`); }
+    else if (r < 12) out.push(`<span class="badge rarity-Legendary">⭐ Legendary</span>`);
+    else out.push(`<span class="badge">Epic / Rare</span>`);
+  }
+  document.getElementById("simPityCount").textContent = simPity;
+  document.getElementById("simGemsSpent").textContent = simGems.toLocaleString();
+  document.getElementById("simResults").innerHTML = out.join("");
+}
+function resetSim() { simPity = 0; simGems = 0; document.getElementById("simPityCount").textContent = 0; document.getElementById("simGemsSpent").textContent = 0; document.getElementById("simResults").innerHTML = ""; }
+
+function initTrading() {
+  const tradeables = [
+    ...SITE_DATA.heroes.map(h => ({ id: h.id, name: `${h.awakenedName} (Hero)`, value: h.tradeValue, demand: h.demand, trend: h.trend })),
+    ...SITE_DATA.pets.map(p => ({ id: p.id, name: `${p.name} (Pet)`, value: p.value, demand: "High", trend: "Stable ➖" }))
+  ];
+  const opts = `<option value="">+ Add Hero or Pet...</option>` + tradeables.map(t => `<option value="${t.id}">${t.name} — ${t.value.toLocaleString()}</option>`).join("");
+  document.getElementById("yourOfferSelect").innerHTML = opts;
+  document.getElementById("theirOfferSelect").innerHTML = opts;
+  window._tradeables = tradeables;
+  renderTradeList();
+}
+
+function addTradeItem(side, id) {
+  if (!id) return;
+  const item = window._tradeables.find(x => x.id === id);
+  if (item) tradeSide[side].push(item);
+  renderTradeCalc();
+}
+
+function renderTradeCalc() {
+  ["you", "them"].forEach(side => {
+    const listEl = document.getElementById(side === "you" ? "yourOfferList" : "theirOfferList");
+    const totalEl = document.getElementById(side === "you" ? "yourTotalVal" : "theirTotalVal");
+    listEl.innerHTML = tradeSide[side].map((item, idx) => `
+      <span class="badge" style="cursor:pointer;" onclick="tradeSide['${side}'].splice(${idx},1);renderTradeCalc();">${item.name} (${item.value.toLocaleString()}) ✕</span>
+    `).join("");
+    const sum = tradeSide[side].reduce((a, b) => a + b.value, 0);
+    totalEl.textContent = sum.toLocaleString();
+  });
+
+  const ySum = tradeSide.you.reduce((a, b) => a + b.value, 0);
+  const tSum = tradeSide.them.reduce((a, b) => a + b.value, 0);
+  const box = document.getElementById("tradeVerdictBox");
+  if (!ySum && !tSum) { box.textContent = "ADD ITEMS TO EVALUATE TRADE"; box.style.color = "#fff"; return; }
+  const diff = tSum - ySum;
+  if (diff > ySum * 0.15) { box.textContent = `🎉 BIG WIN (+${diff.toLocaleString()} Value)`; box.style.color = "var(--emerald)"; }
+  else if (diff > 0) { box.textContent = `✅ SMALL WIN (+${diff.toLocaleString()} Value)`; box.style.color = "#86efac"; }
+  else if (Math.abs(diff) <= ySum * 0.08) { box.textContent = "⚖️ FAIR TRADE"; box.style.color = "var(--gold)"; }
+  else { box.textContent = `⚠️ LOSE (${diff.toLocaleString()} Value)`; box.style.color = "var(--crimson)"; }
+}
+
+function renderTradeList() {
+  const q = document.getElementById("tradeSearch").value.toLowerCase();
+  const list = (window._tradeables || []).filter(t => t.name.toLowerCase().includes(q));
+  document.getElementById("tradeListGrid").innerHTML = list.map(t => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;">
+        <strong>${t.name}</strong>
+        <span class="badge tier-S">${t.value.toLocaleString()} VAL</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);">Demand: <b>${t.demand}</b> • Trend: <b>${t.trend}</b></div>
+    </div>
+  `).join("");
+}
+
+/* ==========================================================================
+   8. FIREBASE AUTH, ANTI-SCAM LINK BLOCKER, RAID LOBBIES & CHAT
+   ========================================================================== */
+const URL_REGEX = /(https?:\/\/|www\.|\.[a-z]{2,}\/|roblox\.com|discord\.gg|\.gg|\.xyz|\.net|\.com)/i;
+
+function containsScamLink(text) {
+  return URL_REGEX.test(text.replace(/\s+/g, ""));
+}
+
+function initFirebase() {
+  if (FIREBASE_CONFIG.apiKey === "YOUR_API_KEY") {
+    renderDemoCommunity();
+    return;
+  }
+  firebase.initializeApp(FIREBASE_CONFIG);
+  db = firebase.firestore();
+
+  firebase.auth().onAuthStateChanged(user => {
+    currentUser = user;
+    document.getElementById("authBtn").textContent = user ? `👤 ${user.displayName || "Player"}` : "👤 Login";
+    if (user && ADMIN_UIDS.includes(user.uid)) {
+      document.getElementById("adminTabBtn").style.display = "inline-block";
+    }
+  });
+
+  // Listen to Live Site Config (Countdown & Codes)
+  db.collection("site_config").doc("main").onSnapshot(doc => {
+    if (doc.exists) {
+      const d = doc.data();
+      if (d.nextUpdateISO) SITE_DATA.nextUpdateISO = d.nextUpdateISO;
+      if (d.codes) { SITE_DATA.codes = d.codes; renderMetaAndCodes(); }
+    }
+  });
+
+  // Listen to Raid Lobbies
+  db.collection("raid_lobbies").orderBy("createdAt", "desc").limit(12).onSnapshot(snap => {
+    const arr = [];
+    snap.forEach(doc => arr.push({ id: doc.id, ...doc.data() }));
+    renderLobbiesHTML(arr);
+  });
+
+  // Listen to Live Chat
+  db.collection("global_chat").orderBy("createdAt", "desc").limit(35).onSnapshot(snap => {
+    const msgs = [];
+    snap.forEach(doc => msgs.push(doc.data()));
+    renderChatHTML(msgs.reverse());
+  });
+}
+
+function openAuthModal() {
+  if (!db) return showToast("ADD FIREBASE KEYS FIRST!");
+  if (currentUser) {
+    firebase.auth().signOut();
+    return showToast("SIGNED OUT");
+  }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  firebase.auth().signInWithPopup(provider).catch(err => showToast(err.message));
+}
+
+function postRaidLobby() {
+  const boss = document.getElementById("lobbyBossSelect").value;
+  const role = document.getElementById("lobbyRoleSelect").value;
+  const user = document.getElementById("lobbyRobloxUser").value.trim();
+  if (!user) return showToast("ENTER ROBLOX USERNAME!");
+  if (containsScamLink(user)) return showToast("🚫 LINKS ARE BLOCKED!");
+
+  if (!db) {
+    showToast("DEMO LOBBY POSTED!");
+    return;
+  }
+  if (!currentUser) return openAuthModal();
+
+  db.collection("raid_lobbies").add({
+    boss, role, robloxUser: user.slice(0, 24),
+    uid: currentUser.uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById("lobbyRobloxUser").value = "";
+  showToast("RAID LOBBY LIVE!");
+}
+
+function sendChatMessage() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  if (containsScamLink(text)) {
+    input.value = "";
+    return showToast("🚫 LINKS BLOCKED (ANTI-SCAM)");
+  }
+  if (!db) {
+    showToast("CONNECT FIREBASE TO CHAT LIVE!");
+    return;
+  }
+  if (!currentUser) return openAuthModal();
+
+  db.collection("global_chat").add({
+    name: currentUser.displayName || "Player",
+    text: text.slice(0, 180),
+    uid: currentUser.uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  input.value = "";
+}
+
+function renderDemoCommunity() {
+  renderLobbiesHTML([
+    { boss: "ABYSS Raid Sovereign", role: "Need Debuff Cleanser", robloxUser: "killingspem" },
+    { boss: "World Boss: Infernal Titan", role: "Carrying Beginners", robloxUser: "PixelCarry_PH" }
+  ]);
+  renderChatHTML([
+    { name: "System Guard", text: "Welcome! External links are blocked automatically. Share Roblox usernames to party up!" },
+    { name: "killingspem", text: "LF Goddess of the Sacred Flood for ABYSS Raid!" }
+  ]);
+}
+
+function renderLobbiesHTML(arr) {
+  document.getElementById("raidLobbiesList").innerHTML = arr.map(l => `
+    <div class="card">
+      <strong style="color:var(--gold);">${l.boss}</strong>
+      <div style="font-size:12px;">${l.role}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+        <span class="badge">Roblox: ${l.robloxUser}</span>
+        <button class="pixel-btn sm green" onclick="navigator.clipboard.writeText('${l.robloxUser}');showToast('COPIED USERNAME!')">Copy User</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderChatHTML(msgs) {
+  const box = document.getElementById("chatMessages");
+  box.innerHTML = msgs.map(m => `<div><b style="color:var(--gold);">${m.name}:</b> <span>${m.text}</span></div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ==========================================================================
+   9. ADMIN ACTIONS & BOOTSTRAP
+   ========================================================================== */
+function adminSaveSettings() {
+  if (!db || !currentUser) return showToast("ADMIN LOGIN REQUIRED");
+  const dt = document.getElementById("adminCountdownInput").value;
+  if (dt) {
+    const iso = new Date(dt).toISOString();
+    db.collection("site_config").doc("main").set({ nextUpdateISO: iso }, { merge: true });
+    showToast("COUNTDOWN UPDATED LIVE!");
+  }
+}
+
+function adminAddCode() {
+  const raw = document.getElementById("adminNewCodeInput").value.trim();
+  if (!raw.includes("|")) return showToast("USE: CODE | REWARD");
+  const [code, reward] = raw.split("|").map(s => s.trim());
+  SITE_DATA.codes.unshift({ code, reward, active: true });
+  renderMetaAndCodes();
+  if (db && currentUser) {
+    db.collection("site_config").doc("main").set({ codes: SITE_DATA.codes }, { merge: true });
+  }
+  document.getElementById("adminNewCodeInput").value = "";
+  showToast("CODE PUBLISHED!");
+}
+
+// Check URL query for shared team (?team=id1,id2,id3,id4)
+const urlTeam = new URLSearchParams(location.search).get("team");
+if (urlTeam) {
+  urlTeam.split(",").forEach((id, i) => { if (squad[i] && id !== "none") squad[i].heroId = id; });
+}
+
+renderMetaAndCodes();
+renderHeroes();
+renderBuilder();
+renderBosses();
+renderPets();
+initTrading();
+initFirebase();
+</script>
+</body>
+</html>
